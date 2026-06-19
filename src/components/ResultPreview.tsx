@@ -1,4 +1,5 @@
 import { gradeScaleRows, gradeSummaryRows } from "../config/template";
+import { getPrintClassName } from "../data/students";
 import type { ResultComputed } from "../utils/calculations";
 import type { ResultTemplate, StudentInfo } from "../types/result";
 import type { RefObject } from "react";
@@ -59,7 +60,7 @@ export function ResultPreview({
               <strong>Sex:</strong> {student.sex}
             </p>
             <p>
-              <strong>Class:</strong> {student.className}
+              <strong>Class:</strong> {getPrintClassName(student.className)}
             </p>
             <p>
               <strong>Age:</strong> {student.age}
@@ -154,6 +155,19 @@ export function ResultPreview({
               <p>
                 <strong>Position In Class:</strong> {student.positionInClass}
               </p>
+              <p className="promoted-row">
+                <strong>Promoted:</strong>
+                <span className="sheet-promo-boxes">
+                  <span className="sheet-promo-box">
+                    {!student.promoted ? "✓" : ""}
+                  </span>
+                  {" NO "}
+                  <span className="sheet-promo-box">
+                    {student.promoted ? "✓" : ""}
+                  </span>
+                  {" YES"}
+                </span>
+              </p>
               <p>
                 <strong>Overall Grade:</strong> {computed.overallGrade}
               </p>
@@ -188,7 +202,7 @@ export function ResultPreview({
             </div>
 
             <p className="next-term-line">
-              <strong>Next Term Begins:</strong> {student.nextTermBegins}
+              <strong>Next Academic Year Begins:</strong> {student.nextTermBegins}
             </p>
           </section>
         </div>

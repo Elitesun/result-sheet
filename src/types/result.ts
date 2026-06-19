@@ -1,5 +1,22 @@
 export type Grade = "A" | "B" | "C" | "D" | "E" | "E-" | "F";
 
+export interface StoredResult {
+  sex: string;
+  age: string;
+  schoolOpen: number;
+  present: number;
+  absent: number;
+  promoted: boolean;
+  marks: Record<string, { test: number | null; exam: number | null }>;
+  ratings: Record<string, number>;
+  savedAt: string;
+}
+
+export interface GlobalSettings {
+  term: string;
+  nextTermBegins: string;
+}
+
 export interface SubjectTemplate {
   id: string;
   name: string;
@@ -24,6 +41,7 @@ export interface StudentInfo {
   numberInClass: string;
   positionInClass: string;
   nextTermBegins: string;
+  promoted: boolean;
 }
 
 export interface RatingItem {

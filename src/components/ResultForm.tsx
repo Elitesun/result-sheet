@@ -12,6 +12,7 @@ interface ResultFormProps {
   isExporting: boolean;
   onTemplateChange: (templateKey: ResultTemplateKey) => void;
   onStudentChange: (field: keyof StudentInfo, value: string | number) => void;
+  onPromotedChange: (value: boolean) => void;
   onMarkChange: (
     subjectId: string,
     field: "test" | "exam",
@@ -19,21 +20,22 @@ interface ResultFormProps {
   ) => void;
   onRatingChange: (itemId: string, value: number) => void;
   onExport: () => Promise<void>;
+  onBack?: () => void;
 }
 
 export function ResultForm({
-  templateKey,
   template,
   student,
   marks,
   ratings,
   computed,
   isExporting,
-  onTemplateChange,
   onStudentChange,
+  onPromotedChange,
   onMarkChange,
   onRatingChange,
   onExport,
+  onBack,
 }: ResultFormProps) {
   const attendanceMismatch =
     student.present + student.absent !== student.schoolOpen;
@@ -43,33 +45,18 @@ export function ResultForm({
   return (
     <aside className="panel form-panel" aria-label="Result form">
       <header className="panel-header">
-        <h2>Result Input</h2>
-        <p>Enter marks once. Preview and PDF update instantly.</p>
+        {onBack && (
+          <button className="form-back-btn" onClick={onBack}>
+            ← Back to Class
+          </button>
+        )}
+        <h2>{student.name}</h2>
+        <p>Class {student.className} · Changes save automatically.</p>
       </header>
 
       <section className="form-section">
         <h3>Student Info</h3>
         <div className="grid two-columns">
-          <label>
-            <span>School Level</span>
-            <select
-              value={templateKey}
-              onChange={(event) =>
-                onTemplateChange(event.target.value as ResultTemplateKey)
-              }
-            >
-              <option value="primary">Primary</option>
-              <option value="secondary">Secondary</option>
-            </select>
-          </label>
-          <label>
-            <span>Name</span>
-            <input
-              type="text"
-              value={student.name}
-              onChange={(event) => onStudentChange("name", event.target.value)}
-            />
-          </label>
           <label>
             <span>Term</span>
             <input
@@ -87,41 +74,11 @@ export function ResultForm({
             />
           </label>
           <label>
-            <span>Class</span>
-            <input
-              type="text"
-              value={student.className}
-              onChange={(event) =>
-                onStudentChange("className", event.target.value)
-              }
-            />
-          </label>
-          <label>
             <span>Age</span>
             <input
               type="text"
               value={student.age}
               onChange={(event) => onStudentChange("age", event.target.value)}
-            />
-          </label>
-          <label>
-            <span>Number In Class</span>
-            <input
-              type="text"
-              value={student.numberInClass}
-              onChange={(event) =>
-                onStudentChange("numberInClass", event.target.value)
-              }
-            />
-          </label>
-          <label>
-            <span>Position In Class</span>
-            <input
-              type="text"
-              value={student.positionInClass}
-              onChange={(event) =>
-                onStudentChange("positionInClass", event.target.value)
-              }
             />
           </label>
           <label>
@@ -158,7 +115,7 @@ export function ResultForm({
             />
           </label>
           <label>
-            <span>Next Term Begins</span>
+            <span>Next Academic Year Begins</span>
             <input
               type="text"
               value={student.nextTermBegins}
@@ -167,6 +124,39 @@ export function ResultForm({
               }
             />
           </label>
+          <div className="static-field">
+            <span>No. In Class</span>
+            <span className="static-value">{student.numberInClass}</span>
+          </div>
+          <div className="static-field">
+            <span>Position</span>
+            <span className="static-value position-value">
+              {student.positionInClass}
+            </span>
+          </div>
+          <div className="promoted-field">
+            <span>Promoted</span>
+            <div className="promoted-options">
+              <label className="promoted-option">
+                <input
+                  type="radio"
+                  name="promoted"
+                  checked={!student.promoted}
+                  onChange={() => onPromotedChange(false)}
+                />
+                NO
+              </label>
+              <label className="promoted-option">
+                <input
+                  type="radio"
+                  name="promoted"
+                  checked={student.promoted}
+                  onChange={() => onPromotedChange(true)}
+                />
+                YES
+              </label>
+            </div>
+          </div>
         </div>
         {attendanceMismatch ? (
           <p className="warning-text">
@@ -241,7 +231,7 @@ export function ResultForm({
       </section>
 
       <section className="form-section">
-        <h3>Affective & Psychomotor</h3>
+        <h3>Affective &amp; Psychomotor</h3>
         <div className="ratings-grid">
           {template.ratingItems.map((item) => (
             <label key={item.id} className="rating-item">
@@ -274,7 +264,7 @@ export function ResultForm({
           </p>
         </div>
         <button type="button" onClick={onExport} disabled={isExporting}>
-          {isExporting ? "Generating PDF..." : "Export Two-Page PDF"}
+          {isExporting ? "Generating PDF..." : "Export PDF"}
         </button>
       </section>
     </aside>

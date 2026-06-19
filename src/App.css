@@ -596,6 +596,361 @@ button:disabled {
   }
 }
 
+/* ── Class-select screen ─────────────────────────────────────────────────── */
+
+.class-select-screen {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 3rem;
+}
+
+.select-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.select-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.select-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #12263f;
+}
+
+.select-header p {
+  margin: 0;
+  color: #4a5d74;
+  font-size: 1rem;
+}
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 280px));
+  gap: 1.1rem;
+}
+
+.class-card {
+  background: #ffffff;
+  border: 2px solid #d9dfeb;
+  border-radius: 14px;
+  padding: 1.8rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+  text-align: center;
+}
+
+.class-card:hover {
+  border-color: #1f7a5b;
+  box-shadow: 0 8px 24px rgba(31, 122, 91, 0.15);
+  transform: translateY(-2px);
+}
+
+.card-class-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #12263f;
+}
+
+.card-student-count {
+  font-size: 0.9rem;
+  color: #4a5d74;
+}
+
+.card-progress {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4a5d74;
+  background: #f0f4fa;
+  border-radius: 20px;
+  padding: 0.2rem 0.7rem;
+}
+
+.card-complete {
+  border-color: #1f7a5b;
+  background: linear-gradient(135deg, #f0faf6, #ffffff);
+}
+
+.progress-done {
+  background: #d4f0e5;
+  color: #1a6b4e;
+}
+
+/* ── Class dashboard ─────────────────────────────────────────────────────── */
+
+.dashboard-shell {
+  display: block !important;
+}
+
+.class-dashboard {
+  background: #ffffff;
+  border: 1px solid #d9dfeb;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(18, 38, 63, 0.08);
+  overflow: hidden;
+}
+
+.dashboard-header {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid #e5eaf2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-back-btn {
+  background: transparent;
+  color: #1f7a5b;
+  border: 1.5px solid #1f7a5b;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-back-btn:hover {
+  background: #f0faf6;
+}
+
+.dashboard-title-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-title-group h2 {
+  margin: 0;
+  color: #12263f;
+  font-size: 1.3rem;
+}
+
+.fill-count {
+  font-size: 0.85rem;
+  color: #4a5d74;
+  background: #f0f4fa;
+  border-radius: 20px;
+  padding: 0.2rem 0.7rem;
+}
+
+.dashboard-table-wrap {
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.dashboard-table th {
+  background: #f4f7fb;
+  font-weight: 700;
+  color: #12263f;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 2px solid #d9dfeb;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dashboard-table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #edf0f7;
+  color: #12263f;
+}
+
+.dashboard-table .student-name-cell {
+  font-weight: 600;
+}
+
+.dashboard-table .row-done td {
+  background: #fafffe;
+}
+
+.dashboard-table .row-pending td {
+  background: #ffffff;
+}
+
+.dashboard-table tbody tr:hover td {
+  background: #f5f8ff;
+}
+
+.status-badge {
+  display: inline-block;
+  border-radius: 12px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-done {
+  background: #d4f0e5;
+  color: #1a6b4e;
+}
+
+.badge-pending {
+  background: #f0f0f5;
+  color: #5a6680;
+}
+
+.row-edit-btn {
+  background: linear-gradient(135deg, #1f7a5b, #2d9b73);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ── Student form back button + static fields ────────────────────────────── */
+
+.form-back-btn {
+  display: inline-block;
+  background: transparent;
+  color: #1f7a5b;
+  border: 1.5px solid #1f7a5b;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+.form-back-btn:hover {
+  background: #f0faf6;
+}
+
+.static-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.static-field span:first-child {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4a5d74;
+}
+
+.static-value {
+  border: 1px solid #e0e6f0;
+  border-radius: 8px;
+  padding: 0.48rem 0.6rem;
+  background: #f4f7fb;
+  color: #12263f;
+  font-weight: 600;
+  min-height: 2.1rem;
+  display: flex;
+  align-items: center;
+}
+
+.position-value {
+  color: #1f7a5b;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* Promoted field in form */
+.promoted-field {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.promoted-field > span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4a5d74;
+}
+
+.promoted-options {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0.48rem 0.6rem;
+  border: 1px solid #e0e6f0;
+  border-radius: 8px;
+  background: #f4f7fb;
+}
+
+.promoted-option {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #12263f;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.promoted-option input[type="radio"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #1f7a5b;
+  cursor: pointer;
+}
+
+/* Promoted boxes on result sheet (preview + PDF) */
+.promoted-row {
+  display: flex !important;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.sheet-promo-boxes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+.sheet-promo-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  border: 2px solid #000;
+  font-size: 0.85em;
+  line-height: 1;
+  font-weight: 900;
+}
+
+/* French tag on class cards */
+.card-class-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4a5d74;
+  background: #edf1fa;
+  border-radius: 10px;
+  padding: 0.15rem 0.5rem;
+  letter-spacing: 0.02em;
+}
+
 @media (max-width: 740px) {
   html:not(.pdf-export-mode) .two-columns,
   html:not(.pdf-export-mode) .ratings-grid,
