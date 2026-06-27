@@ -53,7 +53,7 @@ export const STUDENTS: Student[] = [
   { id: "4e-07", name: "OBINNA Favour", className: "JSS 3 A" },
   // JSS 3 B (3ème) — 5 students
   { id: "3e-01", name: "AHIALEGBEDZI Yawa Jennifer", className: "JSS 3 B" },
-  { id: "3e-02", name: "AMUZU Israel Wolanyo Esidkem", className: "JSS 3 B" },
+  { id: "3e-02", name: "AMUZU Israel Wolanyo Tsidkenu", className: "JSS 3 B" },
   { id: "3e-03", name: "BENTO Adeyemi Justine", className: "JSS 3 B" },
   { id: "3e-04", name: "KEDE Koffi Daniel", className: "JSS 3 B" },
   { id: "3e-05", name: "KONTEVI Afito Monique", className: "JSS 3 B" },
