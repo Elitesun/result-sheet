@@ -11,7 +11,7 @@ export const RESULT_TEMPLATES = {
     schoolName: "GOD IS ALIVE ACADEMY",
     schoolAddress: "04 BP 334 Lome 04 - Togo",
     schoolContact:
-      "Cel: + 96 97 93 57 | Email: godisaliveacademyegaa@gmail.com",
+      "Cel: +228 96 97 93 57 | Email: godisaliveacademyegaa@gmail.com",
     academicYear: "2025 - 2026",
     motto: "HUMILITY - WISDOM - SUCCESS",
     subjects: [
@@ -76,7 +76,7 @@ export const RESULT_TEMPLATES = {
     schoolName: "GOD IS ALIVE ACADEMY",
     schoolAddress: "04 BP 334 Lome 04 - Togo",
     schoolContact:
-      "Cel: + 96 97 93 57 | Email: godisaliveacademyegaa@gmail.com",
+      "Cel: +228 96 97 93 57 | Email: godisaliveacademyegaa@gmail.com",
     academicYear: "2025 - 2026",
     motto: "HUMILITY - WISDOM - SUCCESS",
     subjects: [
