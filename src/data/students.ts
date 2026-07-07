@@ -69,6 +69,7 @@ export function getStudentById(id: string): Student | undefined {
 
 /** Returns the class name as it should appear on the printed result sheet. */
 export function getPrintClassName(className: string): string {
-  if (className === "JSS 3 A" || className === "JSS 3 B") return "JSS 3";
+  if (className === "JSS 3 B") return "JSS 3 ( 3e )";
+  if (className === "JSS 3 A") return "JSS 3";
   return className;
 }
