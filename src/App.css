@@ -208,6 +208,14 @@ button:disabled {
   height: 297mm;
   aspect-ratio: auto;
   margin: 0;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: #ffffff;
+}
+
+.pdf-capture-root .sheet-table {
+  box-shadow: none;
 }
 
 .pdf-export-mode .academic-year {
