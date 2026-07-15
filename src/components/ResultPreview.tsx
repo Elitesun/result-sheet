@@ -202,7 +202,7 @@ export function ResultPreview({
             </div>
 
             <p className="next-term-line">
-              <strong>Next Academic Year Begins:</strong> {student.nextTermBegins}
+              <strong>Next Term Begins:</strong> {student.nextTermBegins}
             </p>
           </section>
         </div>
