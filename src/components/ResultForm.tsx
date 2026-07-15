@@ -115,7 +115,7 @@ export function ResultForm({
             />
           </label>
           <label>
-            <span>Next Academic Year Begins</span>
+            <span>Next Term Begins</span>
             <input
               type="text"
               value={student.nextTermBegins}

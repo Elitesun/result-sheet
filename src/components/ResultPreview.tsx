@@ -155,7 +155,7 @@ export function ResultPreview({
               <p>
                 <strong>Position In Class:</strong> {student.positionInClass}
               </p>
-              <p className="promoted-row">
+              {/* <p className="promoted-row">
                 <strong>Promoted:</strong>
                 <span className="sheet-promo-boxes">
                   <span className="sheet-promo-box">
@@ -167,7 +167,7 @@ export function ResultPreview({
                   </span>
                   {" YES"}
                 </span>
-              </p>
+              </p> */}
               <p>
                 <strong>Overall Grade:</strong> {computed.overallGrade}
               </p>
