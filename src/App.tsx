@@ -10,12 +10,14 @@ import {
 } from "./config/template";
 import {
   CLASS_TAG,
-  CLASSES,
   getStudentById,
   getStudentsByClass,
+  getTemplateKeyForClass,
+  SECTIONS,
 } from "./data/students";
 import type {
   GlobalSettings,
+  ResultTemplate,
   StoredResult,
   StudentInfo,
   SubjectMark,
@@ -37,9 +39,19 @@ type Screen =
   | { type: "class-dashboard"; className: string }
   | { type: "student-form"; studentId: string };
 
-// All 37 students are secondary-level classes (6ème → 3ème)
-const TEMPLATE_KEY = "secondary" as const;
-const activeTemplate = RESULT_TEMPLATES[TEMPLATE_KEY];
+/** Result-sheet layout for a class: P1–P2, P3–P6 and secondary each have their own subjects. */
+function templateForClass(className: string): ResultTemplate {
+  return RESULT_TEMPLATES[getTemplateKeyForClass(className)];
+}
+
+const DEFAULT_META = {
+  sex: "",
+  age: "",
+  schoolOpen: 55,
+  present: 55,
+  absent: 0,
+  promoted: false,
+};
 
 interface StudentMeta {
   sex: string;
@@ -58,47 +70,68 @@ function App() {
   const [settings, setSettings] = useState<GlobalSettings>(loadSettings);
 
   // Form state — only meaningful when screen.type === "student-form"
-  const [marks, setMarks] = useState<Record<string, SubjectMark>>(
-    createEmptyMarks(activeTemplate),
-  );
-  const [ratings, setRatings] = useState<Record<string, number>>(
-    createDefaultRatings(activeTemplate),
-  );
-  const [studentMeta, setStudentMeta] = useState<StudentMeta>({
-    sex: "",
-    age: "",
-    schoolOpen: 55,
-    present: 55,
-    absent: 0,
-    promoted: false,
-  });
+  const [marks, setMarks] = useState<Record<string, SubjectMark>>({});
+  const [ratings, setRatings] = useState<Record<string, number>>({});
+  const [studentMeta, setStudentMeta] = useState<StudentMeta>(DEFAULT_META);
   const [isExporting, setIsExporting] = useState(false);
 
   const frontPageRef = useRef<HTMLDivElement>(null);
   const backPageRef = useRef<HTMLDivElement>(null);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingSaveRef = useRef<{
+    studentId: string;
+    result: Omit<StoredResult, "savedAt">;
+  } | null>(null);
 
-  // Load saved data when entering a student form
-  useEffect(() => {
-    if (screen.type !== "student-form") return;
-    const existing = loadResult(screen.studentId);
-    if (existing) {
-      setMarks(existing.marks as Record<string, SubjectMark>);
-      setRatings(existing.ratings);
-      setStudentMeta({
-        sex: existing.sex,
-        age: existing.age,
-        schoolOpen: existing.schoolOpen,
-        present: existing.present,
-        absent: existing.absent,
-        promoted: existing.promoted ?? false,
-      });
-    } else {
-      setMarks(createEmptyMarks(activeTemplate));
-      setRatings(createDefaultRatings(activeTemplate));
-      setStudentMeta({ sex: "", age: "", schoolOpen: 55, present: 55, absent: 0, promoted: false });
+  // Write any debounced (not-yet-saved) edit to localStorage right now.
+  const flushSave = useCallback(() => {
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
     }
-  }, [screen]);
+    const pending = pendingSaveRef.current;
+    if (!pending) return;
+    pendingSaveRef.current = null;
+    saveResult(pending.studentId, pending.result);
+    setAllResults(loadAllResults());
+  }, []);
+
+  // Don't lose the last keystroke if the tab is closed/refreshed/hidden.
+  useEffect(() => {
+    const onHide = () => flushSave();
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") flushSave();
+    };
+    window.addEventListener("pagehide", onHide);
+    window.addEventListener("beforeunload", onHide);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("pagehide", onHide);
+      window.removeEventListener("beforeunload", onHide);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [flushSave]);
+
+  // Load a student's saved data (or blank sheet for their class) into the form.
+  function loadFormFor(studentId: string): void {
+    const s = getStudentById(studentId);
+    const template = templateForClass(s?.className ?? "");
+    const existing = loadResult(studentId);
+    setMarks({ ...createEmptyMarks(template), ...existing?.marks });
+    setRatings({ ...createDefaultRatings(template), ...existing?.ratings });
+    setStudentMeta(
+      existing
+        ? {
+            sex: existing.sex,
+            age: existing.age,
+            schoolOpen: existing.schoolOpen,
+            present: existing.present,
+            absent: existing.absent,
+            promoted: existing.promoted ?? false,
+          }
+        : DEFAULT_META,
+    );
+  }
 
   const triggerSave = useCallback(
     (
@@ -108,8 +141,9 @@ function App() {
       nextMeta: StudentMeta,
     ) => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-      saveTimerRef.current = setTimeout(() => {
-        const stored: Omit<StoredResult, "savedAt"> = {
+      pendingSaveRef.current = {
+        studentId,
+        result: {
           marks: nextMarks,
           ratings: nextRatings,
           sex: nextMeta.sex,
@@ -118,12 +152,11 @@ function App() {
           present: nextMeta.present,
           absent: nextMeta.absent,
           promoted: nextMeta.promoted,
-        };
-        saveResult(studentId, stored);
-        setAllResults(loadAllResults());
-      }, 300);
+        },
+      };
+      saveTimerRef.current = setTimeout(flushSave, 300);
     },
-    [],
+    [flushSave],
   );
 
   // Derived data for student-form screen
@@ -135,6 +168,8 @@ function App() {
   const classStudents = currentStudent
     ? getStudentsByClass(currentStudent.className)
     : [];
+  const templateKey = getTemplateKeyForClass(currentStudent?.className ?? "");
+  const activeTemplate = RESULT_TEMPLATES[templateKey];
 
   const positions = useMemo(() => {
     if (!currentStudent) return new Map<string, number>();
@@ -143,11 +178,11 @@ function App() {
       allResults,
       activeTemplate,
     );
-  }, [currentStudent, classStudents, allResults]);
+  }, [currentStudent, classStudents, allResults, activeTemplate]);
 
   const computed = useMemo(
     () => computeResults(marks, activeTemplate),
-    [marks],
+    [marks, activeTemplate],
   );
 
   const student: StudentInfo | null = useMemo(() => {
@@ -270,6 +305,7 @@ function App() {
   }
 
   function goToStudentForm(studentId: string): void {
+    loadFormFor(studentId);
     setScreen({ type: "student-form", studentId });
   }
 
@@ -277,6 +313,7 @@ function App() {
     if (screen.type === "class-dashboard") {
       setScreen({ type: "class-select" });
     } else if (screen.type === "student-form") {
+      flushSave();
       const s = getStudentById(screen.studentId);
       setAllResults(loadAllResults());
       setScreen({
@@ -296,29 +333,39 @@ function App() {
           <h1>God Is Alive Academy</h1>
           <p>Academic Year 2025–2026 · Select a class to enter results</p>
         </header>
-        <div className="class-grid">
-          {CLASSES.map((cls) => {
-            const students = getStudentsByClass(cls);
-            const done = students.filter((s) => allResults[s.id]).length;
-            const allDone = done === students.length;
-            return (
-              <button
-                key={cls}
-                className={`class-card ${allDone ? "card-complete" : ""}`}
-                onClick={() => goToClass(cls)}
-              >
-                <span className="card-class-name">{cls}</span>
-                <span className="card-class-tag">{CLASS_TAG[cls]}</span>
-                <span className="card-student-count">
-                  {students.length} students
-                </span>
-                <span className={`card-progress ${allDone ? "progress-done" : ""}`}>
-                  {done}/{students.length} done
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        {SECTIONS.map((section) => (
+          <section
+            key={section.id}
+            className={`class-section section-${section.id}`}
+          >
+            <h2 className="class-section-title">{section.title}</h2>
+            <div className="class-grid">
+              {section.classes.map((cls) => {
+                const students = getStudentsByClass(cls);
+                const done = students.filter((s) => allResults[s.id]).length;
+                const allDone = done === students.length;
+                return (
+                  <button
+                    key={cls}
+                    className={`class-card ${allDone ? "card-complete" : ""}`}
+                    onClick={() => goToClass(cls)}
+                  >
+                    <span className="card-class-name">{cls}</span>
+                    <span className="card-class-tag">{CLASS_TAG[cls]}</span>
+                    <span className="card-student-count">
+                      {students.length} students
+                    </span>
+                    <span
+                      className={`card-progress ${allDone ? "progress-done" : ""}`}
+                    >
+                      {done}/{students.length} done
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </main>
     );
   }
@@ -331,7 +378,7 @@ function App() {
           className={screen.className}
           students={dashStudents}
           allResults={allResults}
-          template={activeTemplate}
+          template={templateForClass(screen.className)}
           onBack={goBack}
           onEditStudent={goToStudentForm}
         />
@@ -345,7 +392,7 @@ function App() {
   return (
     <main className="app-shell">
       <ResultForm
-        templateKey={TEMPLATE_KEY}
+        templateKey={templateKey}
         template={activeTemplate}
         student={student}
         marks={marks}

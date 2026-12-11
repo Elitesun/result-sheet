@@ -78,7 +78,11 @@ export function ResultPreview({
 
           <section className="subjects-section">
             <h3>Performance In Subjects</h3>
-            <table className="sheet-table subjects-table">
+            <table
+              className={`sheet-table subjects-table ${
+                computed.subjects.length > 10 ? "subjects-dense" : ""
+              }`}
+            >
               <thead>
                 <tr>
                   <th>Subjects</th>

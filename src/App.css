@@ -352,6 +352,13 @@ button:disabled {
   font-weight: 700;
 }
 
+/* Primary sheets have 11–13 subjects (vs 10): tighter rows so the A4 page is not shrunk. */
+.front-page .subjects-table.subjects-dense th,
+.front-page .subjects-table.subjects-dense td {
+  padding-block: 0.4rem;
+  line-height: 1.25;
+}
+
 .subject-name {
   font-weight: 800;
   text-transform: uppercase;
@@ -694,6 +701,46 @@ button:disabled {
 .progress-done {
   background: #d4f0e5;
   color: #1a6b4e;
+}
+
+/* Primary / Secondary groups on the class-select screen */
+.class-section {
+  width: min(100%, 900px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.2rem 1.6rem;
+  border-radius: 16px;
+  border: 1px solid #d9dfeb;
+  background: #ffffff;
+}
+
+.class-section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #12263f;
+}
+
+.section-primary {
+  border-top: 5px solid #d08a1a;
+}
+
+.section-secondary {
+  border-top: 5px solid #1f5fa8;
+}
+
+.section-primary .class-grid {
+  grid-template-columns: repeat(3, minmax(180px, 260px));
+}
+
+@media (max-width: 740px) {
+  .class-grid,
+  .section-primary .class-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ── Class dashboard ─────────────────────────────────────────────────────── */

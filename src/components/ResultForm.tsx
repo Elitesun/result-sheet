@@ -180,7 +180,7 @@ export function ResultForm({
             </thead>
             <tbody>
               {template.subjects.map((subject) => {
-                const mark = marks[subject.id];
+                const mark = marks[subject.id] ?? { test: null, exam: null };
                 const row = computed.subjects.find(
                   (item) => item.id === subject.id,
                 );

@@ -1,4 +1,9 @@
-import type { Grade, ResultTemplate, SubjectMark } from "../types/result";
+import type {
+  Grade,
+  RatingItem,
+  ResultTemplate,
+  SubjectMark,
+} from "../types/result";
 
 export interface GradeRemarks {
   overall: string;
@@ -6,79 +11,89 @@ export interface GradeRemarks {
   principal: string;
 }
 
+const SCHOOL = {
+  schoolName: "GOD IS ALIVE ACADEMY",
+  schoolAddress: "04 BP 334 Lome 04 - Togo",
+  schoolContact:
+    "Cel: +228 96 97 93 57 | Email: godisaliveacademyegaa@gmail.com",
+  academicYear: "2025 - 2026",
+  motto: "HUMILITY - WISDOM - SUCCESS",
+} as const;
+
+/** Same 18 items on every sheet (primary and secondary). */
+const RATING_ITEMS: RatingItem[] = [
+  { id: "hand_writing", label: "Hand Writing" },
+  { id: "verbal_fluency", label: "Verbal Fluency" },
+  { id: "games", label: "Games" },
+  { id: "sports", label: "Sports" },
+  { id: "handling_tools", label: "Handling Tools" },
+  { id: "drawing_and_painting", label: "Drawing and Painting" },
+  { id: "musical_skills", label: "Musical Skills" },
+  { id: "punctuality", label: "Punctuality" },
+  { id: "neatness", label: "Neatness" },
+  { id: "politeness", label: "Politeness" },
+  { id: "honesty", label: "Honesty" },
+  { id: "cooperation_with_others", label: "Co-operation With Others" },
+  { id: "leadership", label: "Leadership" },
+  { id: "helping_others", label: "Helping Others" },
+  { id: "emotional_stability", label: "Emotional Stability" },
+  { id: "attitude_to_school_work", label: "Attitude to School Work" },
+  { id: "perseverance", label: "Perseverance" },
+  { id: "attentiveness", label: "Attentiveness" },
+];
+
+/** Primary: Test /40 + Exam /60 = 100 per subject (same split as secondary). */
+const PRIMARY_MAX_TEST = 40;
+const PRIMARY_MAX_EXAM = 60;
+const primarySubject = (id: string, name: string) => ({
+  id,
+  name,
+  maxTest: PRIMARY_MAX_TEST,
+  maxExam: PRIMARY_MAX_EXAM,
+});
+
 export const RESULT_TEMPLATES = {
-  primary: {
-    schoolName: "GOD IS ALIVE ACADEMY",
-    schoolAddress: "04 BP 334 Lome 04 - Togo",
-    schoolContact:
-      "Cel: +228 96 97 93 57 | Email: godisaliveacademyegaa@gmail.com",
-    academicYear: "2025 - 2026",
-    motto: "HUMILITY - WISDOM - SUCCESS",
+  /** P1–P2 (CP1, CP2) — from "Releve Anglais P1,P2.docx" */
+  primaryLower: {
+    ...SCHOOL,
     subjects: [
-      { id: "mathematics", name: "Mathematics", maxTest: 30, maxExam: 70 },
-      {
-        id: "english_language",
-        name: "English Language",
-        maxTest: 30,
-        maxExam: 70,
-      },
-      { id: "basic_science", name: "Basic Science", maxTest: 30, maxExam: 70 },
-      {
-        id: "social_studies",
-        name: "Social Studies",
-        maxTest: 30,
-        maxExam: 70,
-      },
-      {
-        id: "home_economics",
-        name: "Home Economics",
-        maxTest: 30,
-        maxExam: 70,
-      },
-      {
-        id: "cultural_creative_art",
-        name: "Cultural & Creative Art",
-        maxTest: 30,
-        maxExam: 70,
-      },
-      {
-        id: "agricultural_science",
-        name: "Agricultural Science",
-        maxTest: 30,
-        maxExam: 70,
-      },
-      { id: "crk", name: "C.R.K", maxTest: 30, maxExam: 70 },
-      { id: "reading", name: "Reading", maxTest: 30, maxExam: 70 },
-      { id: "dictation", name: "Writing/Dictation", maxTest: 30, maxExam: 70 },
+      primarySubject("mathematics", "Mathematics"),
+      primarySubject("english_language", "English Language"),
+      primarySubject("basic_science", "Basic Science"),
+      primarySubject("civic_education", "Civic Education"),
+      primarySubject("physical_education", "Physical Education"),
+      primarySubject("social_studies", "Social Studies"),
+      primarySubject("home_economics", "Home Economics"),
+      primarySubject("creative_art", "Creative Art"),
+      primarySubject("agricultural_science", "Agricultural Science"),
+      primarySubject("crk", "C.R.K"),
+      primarySubject("picture_reading", "Picture Reading"),
+      primarySubject("dictation", "Dictation"),
+      primarySubject("writing", "Writing"),
     ],
-    ratingItems: [
-      { id: "hand_writing", label: "Hand Writing" },
-      { id: "verbal_fluency", label: "Verbal Fluency" },
-      { id: "games", label: "Games" },
-      { id: "sports", label: "Sports" },
-      { id: "handling_tools", label: "Handling Tools" },
-      { id: "drawing_and_painting", label: "Drawing and Painting" },
-      { id: "musical_skills", label: "Musical Skills" },
-      { id: "punctuality", label: "Punctuality" },
-      { id: "neatness", label: "Neatness" },
-      { id: "politeness", label: "Politeness" },
-      { id: "honesty", label: "Honesty" },
-      { id: "cooperation_with_others", label: "Co-operation With Others" },
-      { id: "leadership", label: "Leadership" },
-      { id: "helping_others", label: "Helping Others" },
-      { id: "emotional_stability", label: "Emotional Stability" },
-      { id: "attitude_to_school_work", label: "Attitude to School Work" },
-      { id: "perseverance", label: "Perseverance" },
-      { id: "attentiveness", label: "Attentiveness" },
-    ],
+    ratingItems: RATING_ITEMS,
   },
+  /** P3–P6 (CE1, CE2, CM1, CM2) — from "Releve Anglais primaire P3 to P6.docx" */
+  primaryUpper: {
+    ...SCHOOL,
+    subjects: [
+      primarySubject("mathematics", "Mathematics"),
+      primarySubject("english_language", "English Language"),
+      primarySubject("basic_science", "Basic Science"),
+      primarySubject("physical_education", "Physical Education"),
+      primarySubject("social_studies", "Social Studies"),
+      primarySubject("home_economics", "Home Economics"),
+      primarySubject("creative_art", "Creative Art"),
+      primarySubject("agricultural_science", "Agricultural Science"),
+      primarySubject("crk", "C.R.K"),
+      primarySubject("reading", "Reading"),
+      primarySubject("writing_dictation", "Writing / Dictation"),
+    ],
+    ratingItems: RATING_ITEMS,
+  },
+  /** JSS 1 – JSS 3 (6e – 3e) */
   secondary: {
-    schoolName: "GOD IS ALIVE ACADEMY",
-    schoolAddress: "04 BP 334 Lome 04 - Togo",
-    schoolContact:
-      "Cel: +228 96 97 93 57 | Email: godisaliveacademyegaa@gmail.com",
-    academicYear: "2025 - 2026",
-    motto: "HUMILITY - WISDOM - SUCCESS",
+    ...SCHOOL,
     subjects: [
       { id: "mathematics", name: "Mathematics", maxTest: 40, maxExam: 60 },
       {
@@ -111,32 +126,13 @@ export const RESULT_TEMPLATES = {
       },
       { id: "dictation", name: "Dictation", maxTest: 40, maxExam: 60 },
     ],
-    ratingItems: [
-      { id: "hand_writing", label: "Hand Writing" },
-      { id: "verbal_fluency", label: "Verbal Fluency" },
-      { id: "games", label: "Games" },
-      { id: "sports", label: "Sports" },
-      { id: "handling_tools", label: "Handling Tools" },
-      { id: "drawing_and_painting", label: "Drawing and Painting" },
-      { id: "musical_skills", label: "Musical Skills" },
-      { id: "punctuality", label: "Punctuality" },
-      { id: "neatness", label: "Neatness" },
-      { id: "politeness", label: "Politeness" },
-      { id: "honesty", label: "Honesty" },
-      { id: "cooperation_with_others", label: "Co-operation With Others" },
-      { id: "leadership", label: "Leadership" },
-      { id: "helping_others", label: "Helping Others" },
-      { id: "emotional_stability", label: "Emotional Stability" },
-      { id: "attitude_to_school_work", label: "Attitude to School Work" },
-      { id: "perseverance", label: "Perseverance" },
-      { id: "attentiveness", label: "Attentiveness" },
-    ],
+    ratingItems: RATING_ITEMS,
   },
 } as const satisfies Record<string, ResultTemplate>;
 
 export type ResultTemplateKey = keyof typeof RESULT_TEMPLATES;
 
-export const RESULT_TEMPLATE: ResultTemplate = RESULT_TEMPLATES.primary;
+export const RESULT_TEMPLATE: ResultTemplate = RESULT_TEMPLATES.secondary;
 
 export const gradeLabelMap: Record<Grade, string> = {
   A: "Outstanding",
