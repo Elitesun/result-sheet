@@ -331,7 +331,7 @@ function App() {
         <header className="select-header">
           <img src="/logo.png" alt="School logo" className="select-logo" />
           <h1>God Is Alive Academy</h1>
-          <p>Academic Year 2025–2026 · Select a class to enter results</p>
+          <p>Academic Year 2026–2027 · Select a class to enter results</p>
         </header>
         {SECTIONS.map((section) => (
           <section

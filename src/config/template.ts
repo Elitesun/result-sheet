@@ -16,7 +16,7 @@ const SCHOOL = {
   schoolAddress: "04 BP 334 Lome 04 - Togo",
   schoolContact:
     "Cel: +228 96 97 93 57 | Email: godisaliveacademyegaa@gmail.com",
-  academicYear: "2025 - 2026",
+  academicYear: "2026 - 2027",
   motto: "HUMILITY - WISDOM - SUCCESS",
 } as const;
 
