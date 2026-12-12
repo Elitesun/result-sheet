@@ -42,52 +42,59 @@ const RATING_ITEMS: RatingItem[] = [
   { id: "attentiveness", label: "Attentiveness" },
 ];
 
-/** Primary: Test /40 + Exam /60 = 100 per subject (same split as secondary). */
-const PRIMARY_MAX_TEST = 40;
-const PRIMARY_MAX_EXAM = 60;
+/** Primary (P1–P6): Test /30 + Exam /70 = 100 per subject. */
 const primarySubject = (id: string, name: string) => ({
   id,
   name,
-  maxTest: PRIMARY_MAX_TEST,
-  maxExam: PRIMARY_MAX_EXAM,
+  maxTest: 30,
+  maxExam: 70,
 });
 
+/** Secondary (JSS): Test /40 + Exam /60 = 100 per subject. */
+const secondarySubject = (id: string, name: string) => ({
+  id,
+  name,
+  maxTest: 40,
+  maxExam: 60,
+});
+
+// Subject ids stay the same when only the name changed, so saved marks keep working.
 export const RESULT_TEMPLATES = {
-  /** P1–P2 (CP1, CP2) — from "Releve Anglais P1,P2.docx" */
+  /** P1–P2 (CP1, CP2) */
   primaryLower: {
     ...SCHOOL,
     subjects: [
-      primarySubject("mathematics", "Mathematics"),
-      primarySubject("english_language", "English Language"),
       primarySubject("basic_science", "Basic Science"),
-      primarySubject("civic_education", "Civic Education"),
-      primarySubject("physical_education", "Physical Education"),
-      primarySubject("social_studies", "Social Studies"),
-      primarySubject("home_economics", "Home Economics"),
-      primarySubject("creative_art", "Creative Art"),
-      primarySubject("agricultural_science", "Agricultural Science"),
-      primarySubject("crk", "C.R.K"),
-      primarySubject("picture_reading", "Picture Reading"),
-      primarySubject("dictation", "Dictation"),
+      primarySubject("crk", "C.R.S"),
       primarySubject("writing", "Writing"),
+      primarySubject("dictation", "Dictation"),
+      primarySubject("english_language", "English Language"),
+      primarySubject("picture_reading", "Picture Reading"),
+      primarySubject("mathematics", "Mathematics"),
+      primarySubject("social_studies", "Social Studies"),
+      primarySubject("creative_art", "C.C.A"),
+      primarySubject("agricultural_science", "Agricultural Science"),
+      primarySubject("physical_education", "P.H.E"),
+      primarySubject("home_economics", "Home Economics"),
     ],
     ratingItems: RATING_ITEMS,
   },
-  /** P3–P6 (CE1, CE2, CM1, CM2) — from "Releve Anglais primaire P3 to P6.docx" */
+  /** P3–P6 (CE1, CE2, CM1, CM2) */
   primaryUpper: {
     ...SCHOOL,
     subjects: [
-      primarySubject("mathematics", "Mathematics"),
-      primarySubject("english_language", "English Language"),
       primarySubject("basic_science", "Basic Science"),
-      primarySubject("physical_education", "Physical Education"),
-      primarySubject("social_studies", "Social Studies"),
-      primarySubject("home_economics", "Home Economics"),
-      primarySubject("creative_art", "Creative Art"),
-      primarySubject("agricultural_science", "Agricultural Science"),
-      primarySubject("crk", "C.R.K"),
+      primarySubject("crk", "C.R.S"),
+      primarySubject("civic_education", "Civic Education"),
+      primarySubject("writing_dictation", "Dictation / Writing"),
       primarySubject("reading", "Reading"),
-      primarySubject("writing_dictation", "Writing / Dictation"),
+      primarySubject("english_language", "English Language"),
+      primarySubject("mathematics", "Mathematics"),
+      primarySubject("social_studies", "Social Studies"),
+      primarySubject("creative_art", "C.C.A"),
+      primarySubject("agricultural_science", "Agricultural Science"),
+      primarySubject("physical_education", "P.H.E"),
+      primarySubject("home_economics", "Home Economics"),
     ],
     ratingItems: RATING_ITEMS,
   },
@@ -95,36 +102,17 @@ export const RESULT_TEMPLATES = {
   secondary: {
     ...SCHOOL,
     subjects: [
-      { id: "mathematics", name: "Mathematics", maxTest: 40, maxExam: 60 },
-      {
-        id: "english_lang",
-        name: "English Language",
-        maxTest: 40,
-        maxExam: 60,
-      },
-      { id: "literature", name: "Literature", maxTest: 40, maxExam: 60 },
-      { id: "science", name: "Science", maxTest: 40, maxExam: 60 },
-      {
-        id: "civic_edu",
-        name: "Civic Education",
-        maxTest: 40,
-        maxExam: 60,
-      },
-      { id: "history", name: "History", maxTest: 40, maxExam: 60 },
-      {
-        id: "social_std",
-        name: "Social Studies",
-        maxTest: 40,
-        maxExam: 60,
-      },
-      { id: "crk", name: "C.R.K", maxTest: 40, maxExam: 60 },
-      {
-        id: "creative_art_drw",
-        name: "Creative Art & Drawing",
-        maxTest: 40,
-        maxExam: 60,
-      },
-      { id: "dictation", name: "Dictation", maxTest: 40, maxExam: 60 },
+      secondarySubject("basic_science_tech", "Basic Science and Technology"),
+      secondarySubject("crs", "C.R.S"),
+      secondarySubject("civic_edu", "Civic Education"),
+      secondarySubject("dictation", "Dictation"),
+      secondarySubject("english_lang", "English Language"),
+      secondarySubject("literature", "Literature"),
+      secondarySubject("mathematics", "Mathematics"),
+      secondarySubject("social_std", "Social Studies"),
+      secondarySubject("cca", "C.C.A"),
+      secondarySubject("agric_science", "Agricultural Science"),
+      secondarySubject("phe", "P.H.E"),
     ],
     ratingItems: RATING_ITEMS,
   },

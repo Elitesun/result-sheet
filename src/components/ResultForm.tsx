@@ -12,7 +12,6 @@ interface ResultFormProps {
   isExporting: boolean;
   onTemplateChange: (templateKey: ResultTemplateKey) => void;
   onStudentChange: (field: keyof StudentInfo, value: string | number) => void;
-  onPromotedChange: (value: boolean) => void;
   onMarkChange: (
     subjectId: string,
     field: "test" | "exam",
@@ -31,7 +30,6 @@ export function ResultForm({
   computed,
   isExporting,
   onStudentChange,
-  onPromotedChange,
   onMarkChange,
   onRatingChange,
   onExport,
@@ -133,29 +131,6 @@ export function ResultForm({
             <span className="static-value position-value">
               {student.positionInClass}
             </span>
-          </div>
-          <div className="promoted-field">
-            <span>Promoted</span>
-            <div className="promoted-options">
-              <label className="promoted-option">
-                <input
-                  type="radio"
-                  name="promoted"
-                  checked={!student.promoted}
-                  onChange={() => onPromotedChange(false)}
-                />
-                NO
-              </label>
-              <label className="promoted-option">
-                <input
-                  type="radio"
-                  name="promoted"
-                  checked={student.promoted}
-                  onChange={() => onPromotedChange(true)}
-                />
-                YES
-              </label>
-            </div>
           </div>
         </div>
         {attendanceMismatch ? (

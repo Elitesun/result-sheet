@@ -238,13 +238,6 @@ function App() {
     }
   }
 
-  function handlePromotedChange(value: boolean): void {
-    if (screen.type !== "student-form") return;
-    const nextMeta = { ...studentMeta, promoted: value };
-    setStudentMeta(nextMeta);
-    triggerSave(screen.studentId, marks, ratings, nextMeta);
-  }
-
   function handleMarkChange(
     subjectId: string,
     fieldName: "test" | "exam",
@@ -403,7 +396,6 @@ function App() {
           /* locked to secondary */
         }}
         onStudentChange={handleStudentChange}
-        onPromotedChange={handlePromotedChange}
         onMarkChange={handleMarkChange}
         onRatingChange={handleRatingChange}
         onExport={handleExport}
