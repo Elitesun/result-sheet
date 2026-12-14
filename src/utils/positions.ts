@@ -6,13 +6,15 @@ export function computeClassPositions(
   allResults: Record<string, StoredResult>,
   template: ResultTemplate,
 ): Map<string, number> {
+  // Rank by percentage, not raw total: a pupil with a "no mark" subject has
+  // fewer marks obtainable, so raw totals would rank them unfairly low.
   const totals: { id: string; total: number }[] = [];
 
   for (const id of studentIds) {
     const result = allResults[id];
     if (!result) continue;
     const computed = computeResults(result.marks, template);
-    totals.push({ id, total: computed.totalObtained });
+    totals.push({ id, total: computed.percentage });
   }
 
   totals.sort((a, b) => b.total - a.total);

@@ -7,7 +7,7 @@ export interface StoredResult {
   present: number;
   absent: number;
   promoted: boolean;
-  marks: Record<string, { test: number | null; exam: number | null }>;
+  marks: Record<string, SubjectMark>;
   ratings: Record<string, number>;
   savedAt: string;
 }
@@ -27,6 +27,8 @@ export interface SubjectTemplate {
 export interface SubjectMark {
   test: number | null;
   exam: number | null;
+  /** No mark for this subject (not tested): shown as "—" and left out of totals/percentage. */
+  excluded?: boolean;
 }
 
 export interface StudentInfo {

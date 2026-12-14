@@ -264,6 +264,17 @@ function App() {
     triggerSave(screen.studentId, nextMarks, ratings, studentMeta);
   }
 
+  function handleExcludedChange(subjectId: string, excluded: boolean): void {
+    if (screen.type !== "student-form") return;
+    const subject = marks[subjectId] ?? { test: null, exam: null };
+    const nextMarks: Record<string, SubjectMark> = {
+      ...marks,
+      [subjectId]: { ...subject, excluded },
+    };
+    setMarks(nextMarks);
+    triggerSave(screen.studentId, nextMarks, ratings, studentMeta);
+  }
+
   function handleRatingChange(itemId: string, value: number): void {
     if (screen.type !== "student-form") return;
     const nextRatings = { ...ratings, [itemId]: clampScore(value, 1, 5) };
@@ -397,6 +408,7 @@ function App() {
         }}
         onStudentChange={handleStudentChange}
         onMarkChange={handleMarkChange}
+        onExcludedChange={handleExcludedChange}
         onRatingChange={handleRatingChange}
         onExport={handleExport}
         onBack={goBack}

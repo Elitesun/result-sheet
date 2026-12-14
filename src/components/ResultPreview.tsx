@@ -13,6 +13,11 @@ interface ResultPreviewProps {
   backPageRef: RefObject<HTMLDivElement | null>;
 }
 
+/** "73%", or "—" when nothing is obtainable (every subject marked "no mark"). */
+function percentOf(obtained: number, obtainable: number): string {
+  return obtainable === 0 ? "—" : `${((obtained / obtainable) * 100).toFixed(0)}%`;
+}
+
 export function ResultPreview({
   template,
   student,
@@ -94,16 +99,28 @@ export function ResultPreview({
                 </tr>
               </thead>
               <tbody>
-                {computed.subjects.map((row) => (
-                  <tr key={row.id}>
-                    <td className="subject-name">{row.name}</td>
-                    <td>{row.test}</td>
-                    <td>{row.exam}</td>
-                    <td>{row.total}</td>
-                    <td>{row.grade}</td>
-                    <td>{row.remark}</td>
-                  </tr>
-                ))}
+                {computed.subjects.map((row) =>
+                  row.excluded ? (
+                    // No mark for this subject: dashes, not counted in totals.
+                    <tr key={row.id}>
+                      <td className="subject-name">{row.name}</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                    </tr>
+                  ) : (
+                    <tr key={row.id}>
+                      <td className="subject-name">{row.name}</td>
+                      <td>{row.test}</td>
+                      <td>{row.exam}</td>
+                      <td>{row.total}</td>
+                      <td>{row.grade}</td>
+                      <td>{row.remark}</td>
+                    </tr>
+                  ),
+                )}
                 <tr className="spacer-row" aria-hidden="true">
                   <td>&nbsp;</td>
                   <td>&nbsp;</td>
@@ -131,18 +148,10 @@ export function ResultPreview({
                 <tr>
                   <td>Percentage</td>
                   <td>
-                    {(
-                      (computed.testObtained / computed.testObtainable) *
-                      100
-                    ).toFixed(0)}
-                    %
+                    {percentOf(computed.testObtained, computed.testObtainable)}
                   </td>
                   <td>
-                    {(
-                      (computed.examObtained / computed.examObtainable) *
-                      100
-                    ).toFixed(0)}
-                    %
+                    {percentOf(computed.examObtained, computed.examObtainable)}
                   </td>
                   <td>{computed.percentage}%</td>
                   <td colSpan={2}></td>

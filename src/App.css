@@ -118,7 +118,27 @@ button:focus {
 }
 
 .marks-table td input {
-  width: 78px;
+  width: 52px;
+}
+
+.marks-table th:last-child,
+.marks-table td:last-child {
+  width: 1%;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 0.78rem;
+}
+
+.marks-table td input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* Subject ticked "No mark": greyed out, not counted */
+.marks-table tr.row-excluded td {
+  background: #f1f1f1;
+  color: #8a94a3;
 }
 
 .ratings-grid {

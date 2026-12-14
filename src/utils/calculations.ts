@@ -16,6 +16,8 @@ export interface SubjectComputed {
   total: number;
   grade: Grade;
   remark: string;
+  /** No mark for this subject: show "—" and leave it out of all totals. */
+  excluded: boolean;
 }
 
 export interface ResultComputed {
@@ -38,6 +40,7 @@ export function computeResults(
   template: ResultTemplate = RESULT_TEMPLATE,
 ): ResultComputed {
   const subjects = template.subjects.map((subject) => {
+    const excluded = marks[subject.id]?.excluded === true;
     const rawTest = marks[subject.id]?.test;
     const rawExam = marks[subject.id]?.exam;
     const test = typeof rawTest === "number" ? rawTest : 0;
@@ -55,15 +58,19 @@ export function computeResults(
       total,
       grade,
       remark: gradeLabelMap[grade],
+      excluded,
     };
   });
 
-  const testObtained = subjects.reduce((sum, row) => sum + row.test, 0);
-  const examObtained = subjects.reduce((sum, row) => sum + row.exam, 0);
+  // Subjects with "no mark" count for nothing: not in obtained, not in obtainable.
+  const counted = subjects.filter((row) => !row.excluded);
+
+  const testObtained = counted.reduce((sum, row) => sum + row.test, 0);
+  const examObtained = counted.reduce((sum, row) => sum + row.exam, 0);
   const totalObtained = testObtained + examObtained;
 
-  const testObtainable = subjects.reduce((sum, row) => sum + row.maxTest, 0);
-  const examObtainable = subjects.reduce((sum, row) => sum + row.maxExam, 0);
+  const testObtainable = counted.reduce((sum, row) => sum + row.maxTest, 0);
+  const examObtainable = counted.reduce((sum, row) => sum + row.maxExam, 0);
   const totalObtainable = testObtainable + examObtainable;
 
   const percentage =

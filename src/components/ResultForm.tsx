@@ -1,12 +1,16 @@
 import type { ResultTemplateKey } from "../config/template";
 import type { ResultComputed } from "../utils/calculations";
-import type { ResultTemplate, StudentInfo } from "../types/result";
+import type {
+  ResultTemplate,
+  StudentInfo,
+  SubjectMark,
+} from "../types/result";
 
 interface ResultFormProps {
   templateKey: ResultTemplateKey;
   template: ResultTemplate;
   student: StudentInfo;
-  marks: Record<string, { test: number | null; exam: number | null }>;
+  marks: Record<string, SubjectMark>;
   ratings: Record<string, number>;
   computed: ResultComputed;
   isExporting: boolean;
@@ -17,6 +21,8 @@ interface ResultFormProps {
     field: "test" | "exam",
     value: number | null,
   ) => void;
+  /** Tick "No mark": subject shows "—" on the sheet and is left out of totals. */
+  onExcludedChange: (subjectId: string, excluded: boolean) => void;
   onRatingChange: (itemId: string, value: number) => void;
   onExport: () => Promise<void>;
   onBack?: () => void;
@@ -31,6 +37,7 @@ export function ResultForm({
   isExporting,
   onStudentChange,
   onMarkChange,
+  onExcludedChange,
   onRatingChange,
   onExport,
   onBack,
@@ -151,6 +158,9 @@ export function ResultForm({
                 <th>Exam /{maxExamMark}</th>
                 <th>Total</th>
                 <th>Grade</th>
+                <th title="Not tested: show — and leave out of the total">
+                  No mark
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -161,13 +171,17 @@ export function ResultForm({
                 );
 
                 return (
-                  <tr key={subject.id}>
+                  <tr
+                    key={subject.id}
+                    className={mark.excluded ? "row-excluded" : undefined}
+                  >
                     <td>{subject.name}</td>
                     <td>
                       <input
                         type="number"
                         min={0}
                         max={subject.maxTest}
+                        disabled={mark.excluded}
                         value={mark.test ?? ""}
                         onChange={(event) => {
                           const value = event.target.value;
@@ -184,6 +198,7 @@ export function ResultForm({
                         type="number"
                         min={0}
                         max={subject.maxExam}
+                        disabled={mark.excluded}
                         value={mark.exam ?? ""}
                         onChange={(event) => {
                           const value = event.target.value;
@@ -195,8 +210,18 @@ export function ResultForm({
                         }}
                       />
                     </td>
-                    <td>{row?.total ?? 0}</td>
-                    <td>{row?.grade ?? "F"}</td>
+                    <td>{mark.excluded ? "—" : (row?.total ?? 0)}</td>
+                    <td>{mark.excluded ? "—" : (row?.grade ?? "F")}</td>
+                    <td className="center-cell">
+                      <input
+                        type="checkbox"
+                        aria-label={`No mark for ${subject.name}`}
+                        checked={mark.excluded === true}
+                        onChange={(event) =>
+                          onExcludedChange(subject.id, event.target.checked)
+                        }
+                      />
+                    </td>
                   </tr>
                 );
               })}
