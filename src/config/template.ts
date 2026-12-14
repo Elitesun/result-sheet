@@ -113,6 +113,7 @@ export const RESULT_TEMPLATES = {
       secondarySubject("cca", "C.C.A"),
       secondarySubject("agric_science", "Agricultural Science"),
       secondarySubject("phe", "P.H.E"),
+      secondarySubject("home_economics", "Home Economics"),
     ],
     ratingItems: RATING_ITEMS,
   },
